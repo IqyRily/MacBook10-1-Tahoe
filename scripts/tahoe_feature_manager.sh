@@ -686,6 +686,8 @@ find_bezel_app_source() {
   local cand
   for cand in \
     "${SCRIPT_DIR}/../apps/TahoeBezel.app" \
+    "${SCRIPT_DIR}/../GitHub-Release/apps/TahoeBezel.app" \
+    "${SCRIPT_DIR}/../Archive/MacBook10,1-Tahoe-Kit/TahoeBezel.app" \
     "${SCRIPT_DIR}/GitHub-Release/apps/TahoeBezel.app" \
     "${SCRIPT_DIR}/apps/TahoeBezel.app" \
     "${SCRIPT_DIR}/Archive/MacBook10,1-Tahoe-Kit/TahoeBezel.app"; do
