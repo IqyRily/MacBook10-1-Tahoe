@@ -102,7 +102,8 @@ Pengukuran nyata menggunakan `powermetrics` & `sysctl machdep.xcpm` pada **macOS
 ├── apps/
 │   └── TahoeBezel.app                     # Overlay sudut layar squircle + notch (0.0% CPU)
 ├── scripts/
-│   ├── debloat_tahoe_macbook10_1.sh       # Debloat 155+ daemon + Solarium disabler (punya --restore)
+│   ├── tahoe_feature_manager.sh           # Kontrol ON/OFF/Restore modular 25 fitur (AMAN/SEDANG/RISKY, Bezel & Liquid Glass)
+│   ├── debloat_tahoe_macbook10_1.sh       # Debloat 180+ daemon sekaligus + Solarium disabler (punya --restore)
 │   ├── toggle_liquid_glass.sh             # Switch Liquid Glass: on (Full) | light (Balanced) | off (Flat) | status
 │   ├── fix_windowserver_solarium.sh       # Khusus mode flat/max-cooling WindowServer tanpa debloat daemon
 │   ├── install_display_bezel.sh           # Installer TahoeBezel.app (XPC Event Interactive)
@@ -132,10 +133,20 @@ Pengukuran nyata menggunakan `powermetrics` & `sysctl machdep.xcpm` pada **macOS
 3. Setelah masuk macOS Tahoe (khusus instalasi baru / pasca-update macOS), buka **OCLP-Plus** dan jalankan **HANYA `Post-Install Root Patch`** untuk driver Metal Intel HD 615, Wi-Fi, dan Audio.
    > **PERINGATAN:** **JANGAN** klik `Build and Install OpenCore` di OCLP-Plus, karena akan menimpa EFI kustom ini dan mengaktifkan kembali `ASPP-Override.kext` penyebab panas!
 
-### Langkah 3 — Jalankan Debloat & Optimasi Liquid Glass ("Solarium")
-```bash
-sudo bash ./scripts/debloat_tahoe_macbook10_1.sh
-```
+### Langkah 3 — Pilih Optimasi Modular (Direkomendasikan) atau Debloat Penuh
+- **Mode Modular Interaktif / Per-Fitur (pilih sendiri mana yang AMAN vs RISKY, plus ON/OFF TahoeBezel & Liquid Glass):**
+  ```bash
+  sudo bash ./scripts/tahoe_feature_manager.sh                  # Menu interaktif (25 fitur + status real-time)
+  sudo bash ./scripts/tahoe_feature_manager.sh preset safe      # Hanya matikan fitur AMAN (Spotlight/Time Machine/Continuity tetap ON)
+  sudo bash ./scripts/tahoe_feature_manager.sh preset balanced  # Matikan AMAN + SEDANG (fitur RISKY tetap ON)
+  sudo bash ./scripts/tahoe_feature_manager.sh enable spotlight_index  # Contoh aktifkan kembali 1 fitur
+  sudo bash ./scripts/tahoe_feature_manager.sh bezel off        # Contoh matikan TahoeBezel (on|off|notch-on|notch-off|uninstall)
+  sudo bash ./scripts/tahoe_feature_manager.sh restore-all      # Kembalikan seluruh 182 layanan & UI ke default macOS
+  ```
+- **Atau Debloat Penuh 1x Jalan (setara preset `aggressive`):**
+  ```bash
+  sudo bash ./scripts/debloat_tahoe_macbook10_1.sh
+  ```
 - **Switch Tampilan Liquid Glass kapan saja (`on` / `light` / `off` / `status`):**
   ```bash
   sudo bash ./scripts/toggle_liquid_glass.sh on      # Liquid Glass FULL (jam & Dock normal 100% Tahoe)
