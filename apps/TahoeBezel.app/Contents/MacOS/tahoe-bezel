@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+set -u
+DOMAIN="com.rizki.TahoeBezel"
+
+notify_reload() {
+  # Instant 2ms live reload via SIGUSR1 without restarting or needing sudo
+  killall -USR1 TahoeBezel 2>/dev/null || true
+}
+
+case "${1:-help}" in
+  on)
+    defaults write "$DOMAIN" enabled -bool true
+    notify_reload
+    echo "TahoeBezel: AKTIF"
+    ;;
+  off)
+    defaults write "$DOMAIN" enabled -bool false
+    notify_reload
+    echo "TahoeBezel: NONAKTIF"
+    ;;
+  notch)
+    if [[ "${2:-on}" == "off" ]]; then
+      defaults write "$DOMAIN" showNotch -bool false
+      echo "Notch: NONAKTIF (hanya Rounded Corners)"
+    else
+      defaults write "$DOMAIN" showNotch -bool true
+      echo "Notch: AKTIF"
+    fi
+    notify_reload
+    ;;
+  corners)
+    if [[ "${2:-all}" == "top" ]]; then
+      defaults write "$DOMAIN" bottomCorners -bool false
+      echo "Rounded Corners: Hanya 2 Sudut Atas"
+    else
+      defaults write "$DOMAIN" bottomCorners -bool true
+      echo "Rounded Corners: Keempat Sudut Layar"
+    fi
+    notify_reload
+    ;;
+  radius)
+    R="${2:-16}"
+    defaults write "$DOMAIN" cornerRadius -float "$R"
+    notify_reload
+    echo "Radius Sudut diubah ke: ${R} pt"
+    ;;
+  notch-size)
+    W="${2:-118}"
+    H="${3:-26}"
+    defaults write "$DOMAIN" notchWidth -float "$W"
+    defaults write "$DOMAIN" notchHeight -float "$H"
+    notify_reload
+    echo "Ukuran Notch diubah ke: ${W} x ${H} pt"
+    ;;
+  reset)
+    defaults delete "$DOMAIN" 2>/dev/null || true
+    notify_reload
+    echo "TahoeBezel direset ke profil standar (Radius 16pt, 4 Sudut, Notch 118x26pt)."
+    ;;
+  *)
+    echo "Penggunaan: tahoe-bezel [perintah]"
+    echo "  on | off                   : Nyalakan / matikan seluruh bezel"
+    echo "  notch on | off             : Nyalakan / sembunyikan Notch tengah"
+    echo "  corners all | top          : 4 sudut membulat (all) atau 2 sudut atas saja (top)"
+    echo "  radius <angka>             : Ubah lengkungan sudut dalam pt (default: 16)"
+    echo "  notch-size <lebar> <tinggi>: Ubah dimensi Notch dalam pt (default: 118 26)"
+    echo "  reset                      : Kembalikan ke setelan standar"
+    ;;
+esac
